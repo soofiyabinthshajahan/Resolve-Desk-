@@ -1,0 +1,172 @@
+<div class="history-page">
+  
+  <!-- Animated Background Orbs -->
+  <div class="background-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="content-wrapper">
+    
+    <!-- Header -->
+    <div class="page-header">
+      <button class="back-btn" (click)="goBack()">
+        <span>←</span>
+        <span>Back</span>
+      </button>
+      
+      <div class="header-text">
+        <h1 class="title">Complaint History</h1>
+        <p class="subtitle">Track and manage all your submissions</p>
+      </div>
+
+      <!-- Stats Card -->
+      <div class="stats-card">
+        <div class="stat-item">
+          <span class="stat-number">{{getCount('all')}}</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number pending">{{getCount('pending')}}</span>
+          <span class="stat-label">Pending</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number resolved">{{getCount('resolved')}}</span>
+          <span class="stat-label">Resolved</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+      <div class="search-icon">🔍</div>
+      <input 
+        type="text"
+        class="search-input"
+        placeholder="Search complaints by type or concern..."
+        [(ngModel)]="searchQuery"
+        (input)="onSearchChange()"
+      />
+      <button 
+        *ngIf="searchQuery" 
+        class="clear-btn"
+        (click)="clearSearch()"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs" *ngIf="allComplaints.length > 0">
+      <button 
+        class="filter-tab" 
+        [class.active]="activeFilter === 'all'"
+        (click)="filterComplaints('all')">
+        <span>📊</span>
+        <span>All</span>
+        <span class="filter-count">{{getCount('all')}}</span>
+      </button>
+      <button 
+        class="filter-tab" 
+        [class.active]="activeFilter === 'pending'"
+        (click)="filterComplaints('pending')">
+        <span>⏳</span>
+        <span>Pending</span>
+        <span class="filter-count">{{getCount('pending')}}</span>
+      </button>
+      <button 
+        class="filter-tab" 
+        [class.active]="activeFilter === 'in-progress'"
+        (click)="filterComplaints('in-progress')">
+        <span>🔄</span>
+        <span>In Progress</span>
+        <span class="filter-count">{{getCount('in-progress')}}</span>
+      </button>
+      <button 
+        class="filter-tab" 
+        [class.active]="activeFilter === 'resolved'"
+        (click)="filterComplaints('resolved')">
+        <span>✅</span>
+        <span>Resolved</span>
+        <span class="filter-count">{{getCount('resolved')}}</span>
+      </button>
+    </div>
+
+    <!-- No complaints at all -->
+    <div *ngIf="allComplaints.length === 0" class="no-complaints">
+      <div class="empty-icon">📋</div>
+      <h3 class="empty-title">No complaints yet</h3>
+      <p class="empty-text">You haven't submitted any complaints. Start by uploading your first complaint.</p>
+      <button class="btn-primary" (click)="goBack()">Upload Complaint</button>
+    </div>
+
+    <!-- No results for current filter/search -->
+    <div *ngIf="allComplaints.length > 0 && filteredComplaints.length === 0" class="no-results">
+      <div class="empty-icon">🔍</div>
+      <h3 class="empty-title">No results found</h3>
+      <p class="empty-text" *ngIf="searchQuery">
+        No complaints match your search "{{searchQuery}}"
+      </p>
+      <p class="empty-text" *ngIf="!searchQuery && activeFilter !== 'all'">
+        No {{activeFilter}} complaints found
+      </p>
+      <button class="btn-primary" (click)="resetFilters()">Clear Filters</button>
+    </div>
+
+    <!-- Complaints Grid -->
+    <div class="complaints-grid" *ngIf="filteredComplaints.length > 0">
+      <div 
+        class="complaint-card" 
+        *ngFor="let complaint of filteredComplaints; let i = index"
+        [style.animation-delay]="(i * 0.1) + 's'">
+        
+        <div class="card-glow"></div>
+        
+        <!-- Card Header -->
+        <div class="card-header">
+          <div class="complaint-id">
+            <span>🎫</span>
+            <span>#{{complaint.id.toString().slice(-6)}}</span>
+          </div>
+          <div class="status-badge" [ngClass]="getStatusClass(complaint.status)">
+            <span>{{getStatusIcon(complaint.status)}}</span>
+            <span>{{complaint.status.replace('-', ' ')}}</span>
+          </div>
+        </div>
+
+        <!-- Card Body -->
+        <div class="card-body">
+          <div class="type-tag">
+            <span class="type-emoji">{{getTypeEmoji(complaint.complaintType)}}</span>
+            <span class="type-name">{{complaint.complaintType}}</span>
+          </div>
+
+          <p class="concern-text">{{complaint.concern}}</p>
+
+          <div class="meta-info">
+            <div class="meta-item">
+              <span>🕒</span>
+              <span>{{complaint.submittedAt | date:'MMM dd, yyyy - hh:mm a'}}</span>
+            </div>
+            <div class="meta-item" *ngIf="complaint.image">
+              <span>📎</span>
+              <span>{{complaint.image}}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Footer -->
+        <div class="card-footer">
+          <button class="action-btn" (click)="viewDetails(complaint)">
+            <span>View Details</span>
+            <span class="action-icon">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

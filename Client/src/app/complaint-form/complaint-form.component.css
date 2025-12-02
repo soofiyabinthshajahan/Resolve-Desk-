@@ -1,0 +1,142 @@
+/* Wrapper */
+.complaint-wrapper {
+  display: flex;
+  height: 90vh;
+  background: #f7faff;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 260px;
+  background: #dce9ffdb;
+  padding: 40px 30px;
+  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.06);
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 40px;
+  color: #1d3b72;
+}
+
+.logo span {
+  color: #4b76d1;
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+.steps li {
+  padding: 12px 0;
+  font-size: 15px;
+  color: #4f4f4f;
+  border-left: 3px solid transparent;
+  padding-left: 10px;
+  transition: 0.2s;
+}
+
+.steps li.active {
+  font-weight: 600;
+  color: #1b3a66;
+  border-left-color: #4b76d1;
+}
+
+/* Content */
+.content {
+  flex: 1;
+  padding: 30px 80px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 600;
+  color: #1a345d;
+}
+
+.subtitle {
+  margin-top: 5px;
+  color: #5a6b85;
+  font-size: 15px;
+}
+
+.form-container {
+  margin-top: 40px;
+  background: #ffffff;
+  padding: 30px 35px;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  max-width: 600px;
+}
+
+/* Labels */
+.label {
+  font-weight: 500;
+  margin-top: 15px;
+  display: block;
+  color: #1a345d;
+}
+
+/* Input */
+.input {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px 15px;
+  border: 1.5px solid #c8d9f2;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.input:focus {
+  border-color: #4b76d1;
+}
+
+.textarea {
+  resize: none;
+}
+
+/* File Upload */
+.file-input {
+  margin-top: 10px;
+  display: block;
+}
+
+/* Buttons */
+.btn-row {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.btn {
+  padding: 12px 30px;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+  border: none;
+  transition: 0.2s;
+}
+
+.btn.primary {
+  background: #4b76d1;
+  color: white;
+}
+
+.btn.primary:hover {
+  background: #3b63b5;
+}
+
+.btn.secondary {
+  background: #e8eefc;
+  color: #1a345d;
+}
+
+.btn.secondary:hover {
+  background: #dce6fa;
+}

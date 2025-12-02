@@ -1,0 +1,59 @@
+<div class="complaint-wrapper">
+
+  <div class="sidebar">
+    <h2 class="logo">RESOLVE <span>DESK</span></h2>
+
+    <ul class="steps">
+      <li class="active">Upload Complaint</li>
+      <li>Review</li>
+      <li>Submit</li>
+    </ul>
+  </div>
+
+  <div class="content">
+
+    <h1 class="title">Submit Your Complaint</h1>
+    <p class="subtitle">Please provide details so we can resolve your issue quickly.</p>
+
+    <div class="btn-row">
+      <button class="btn primary" (click)="goToHistory()">History</button>
+      <button class="btn secondary" (click)="goToTrackComplaint()">Track your complaint</button>
+    </div>
+
+    <div class="form-container">
+      <form [formGroup]="complaintForm">
+
+        <label class="label">Complaint Type</label>
+        <select class="input" formControlName="complaintType">
+          <option value="" disabled selected>Select complaint type</option>
+          <option value="Academics">Academics</option>
+          <option value="Infrastructure">Infrastructure</option>
+          <option value="Hostel">Hostel</option>
+          <option value="Transport">Transport</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label class="label">Write your concern</label>
+        <textarea 
+          class="input textarea" 
+          rows="4" 
+          placeholder="Write your concern here..."
+          formControlName="concern">
+        </textarea>
+
+        <label class="label">Upload Image (Optional)</label>
+        <input 
+          type="file" 
+          class="file-input" 
+          (change)="onFileSelected($event)"
+          accept="image/*" />
+
+        <div class="btn-row">
+          <button class="btn primary" type="button" (click)="onNext()">Next</button>
+          <button class="btn secondary" type="button" (click)="onCancel()">Cancel</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
